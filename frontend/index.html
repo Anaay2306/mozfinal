@@ -5,15 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mozilla Club - Empowering Digital Communities</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Michroma:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    <!-- Custom Cursor Animation -->
+    <div class="cursor-container">
+        <div class="cursor-dot"></div>
+        <div class="cursor-trail"></div>
+        <div class="cursor-particles"></div>
+    </div>
+
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <i class="fas fa-fire"></i>
+                <img src="images/moz.png.png" alt="Mozilla Logo" class="logo-img">
                 <span>Mozilla Club</span>
             </div>
             <div class="nav-menu" id="nav-menu">
@@ -46,16 +53,21 @@
                 <p class="hero-subtitle">
                     Join the movement for an open, accessible, and secure internet for everyone.
                 </p>
-                <div class="hero-buttons">
-                    <button class="btn btn-primary">Join Our Community</button>
-                    <button class="btn btn-secondary">Learn More</button>
-                </div>
+                
             </div>
             <div class="hero-visual">
                 <div class="hero-graphic">
                     <div class="floating-element"></div>
                     <div class="floating-element"></div>
                     <div class="floating-element"></div>
+                </div>
+                <div class="spin-logo-wrap">
+                    <div class="logo-flip" id="interactive-logo" aria-label="Interactive site logo" role="img">
+                        <div class="flip-inner">
+                            <img src="images/logo.png.png" alt="Site Logo Front" class="flip-face front" />
+                            <img src="images/logo.png.png" alt="Site Logo Back (mirrored)" class="flip-face back" />
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -68,7 +80,7 @@
                 <h2>About Us</h2>
                 <p>Building a better internet, one community at a time</p>
             </div>
-            <div class="about-content">
+            <div class="about-content"> 
                 <div class="about-text">
                     <h3>Our Mission</h3>
                     <p>We believe the internet should be a global public resource, open and accessible to all. Our mission is to promote openness, innovation, and opportunity on the web.</p>
@@ -212,41 +224,51 @@
     <section id="events" class="events">
         <div class="container">
             <div class="section-header">
-                <h2>Upcoming Events</h2>
-                <p>Join us for workshops, hackathons, and community meetups</p>
+                <h2>Past Events</h2>
+                <p>Explore our previous workshops, hackathons, and community meetups</p>
             </div>
-            
-            <div class="events-controls">
-                <div class="filter-buttons">
-                    <button class="filter-btn active" data-filter="all">All Events</button>
-                    <button class="filter-btn" data-filter="workshop">Workshops</button>
-                    <button class="filter-btn" data-filter="hackathon">Hackathons</button>
-                    <button class="filter-btn" data-filter="meetup">Meetups</button>
-                </div>
-                <div class="calendar-toggle">
-                    <button class="btn btn-secondary" id="calendar-view-btn">
-                        <i class="fas fa-calendar-alt"></i> Calendar View
-                    </button>
-                </div>
-            </div>
-
             <div class="events-container">
                 <div class="events-grid" id="events-grid">
-                    <!-- Events will be populated by JavaScript -->
-                </div>
-                
-                <div class="calendar-container" id="calendar-container" style="display: none;">
-                    <div class="calendar-header">
-                        <button class="calendar-nav" id="prev-month">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <h3 id="current-month">December 2024</h3>
-                        <button class="calendar-nav" id="next-month">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
+                    <!-- Simple 10 placeholders for past events with local images -->
+                    <div class="event-card placeholder">
+                        <div class="event-image"><img src="images/moz.png.png" alt="Past Event 1"></div>
+                        <div class="event-content"><h3 class="event-title">Past Event 1</h3><p class="event-description">Details coming soon</p></div>
                     </div>
-                    <div class="calendar-grid" id="calendar-grid">
-                        <!-- Calendar will be populated by JavaScript -->
+                    <div class="event-card placeholder">
+                        <div class="event-image"><img src="images/logo.png.png" alt="Past Event 2"></div>
+                        <div class="event-content"><h3 class="event-title">Past Event 2</h3><p class="event-description">Details coming soon</p></div>
+                    </div>
+                    <div class="event-card placeholder">
+                        <div class="event-image"><img src="images/moz.png.png" alt="Past Event 3"></div>
+                        <div class="event-content"><h3 class="event-title">Past Event 3</h3><p class="event-description">Details coming soon</p></div>
+                    </div>
+                    <div class="event-card placeholder">
+                        <div class="event-image"><img src="images/logo.png.png" alt="Past Event 4"></div>
+                        <div class="event-content"><h3 class="event-title">Past Event 4</h3><p class="event-description">Details coming soon</p></div>
+                    </div>
+                    <div class="event-card placeholder">
+                        <div class="event-image"><img src="images/moz.png.png" alt="Past Event 5"></div>
+                        <div class="event-content"><h3 class="event-title">Past Event 5</h3><p class="event-description">Details coming soon</p></div>
+                    </div>
+                    <div class="event-card placeholder">
+                        <div class="event-image"><img src="images/logo.png.png" alt="Past Event 6"></div>
+                        <div class="event-content"><h3 class="event-title">Past Event 6</h3><p class="event-description">Details coming soon</p></div>
+                    </div>
+                    <div class="event-card placeholder">
+                        <div class="event-image"><img src="images/moz.png.png" alt="Past Event 7"></div>
+                        <div class="event-content"><h3 class="event-title">Past Event 7</h3><p class="event-description">Details coming soon</p></div>
+                    </div>
+                    <div class="event-card placeholder">
+                        <div class="event-image"><img src="images/logo.png.png" alt="Past Event 8"></div>
+                        <div class="event-content"><h3 class="event-title">Past Event 8</h3><p class="event-description">Details coming soon</p></div>
+                    </div>
+                    <div class="event-card placeholder">
+                        <div class="event-image"><img src="images/moz.png.png" alt="Past Event 9"></div>
+                        <div class="event-content"><h3 class="event-title">Past Event 9</h3><p class="event-description">Details coming soon</p></div>
+                    </div>
+                    <div class="event-card placeholder">
+                        <div class="event-image"><img src="images/logo.png.png" alt="Past Event 10"></div>
+                        <div class="event-content"><h3 class="event-title">Past Event 10</h3><p class="event-description">Details coming soon</p></div>
                     </div>
                 </div>
             </div>
@@ -313,6 +335,71 @@
                         <a href="#"><i class="fab fa-github"></i></a>
                     </div>
                 </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Sarah Chen</h3>
+                    <span class="member-role">Marketing Director</span>
+                    <p>Strategic communicator who amplifies our mission and builds meaningful partnerships.</p>
+                    <div class="member-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Michael Rodriguez</h3>
+                    <span class="member-role">Content Creator</span>
+                    <p>Crafts compelling stories and educational content that inspires the next generation of developers.</p>
+                    <div class="member-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Emma Wilson</h3>
+                    <span class="member-role">Outreach Coordinator</span>
+                    <p>Builds bridges with universities, companies, and communities to expand our reach.</p>
+                    <div class="member-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>James Park</h3>
+                    <span class="member-role">Design Lead</span>
+                    <p>Creates beautiful, accessible user experiences that make technology more approachable.</p>
+                    <div class="member-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Priya Patel</h3>
+                    <span class="member-role">Student Ambassador</span>
+                    <p>Represents student voices and ensures our programs meet the needs of young learners.</p>
+                    <div class="member-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -360,23 +447,7 @@
                         <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
                     </div>
                 </div>
-                <div class="contact-form">
-                    <form id="contact-form">
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" id="subject" name="subject" placeholder="Subject" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                </div>
+
             </div>
         </div>
     </section>
@@ -428,41 +499,6 @@
         </div>
     </footer>
 
-    <!-- RSVP Modal -->
-    <div class="modal" id="rsvp-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modal-event-title">Event Title</h3>
-                <button class="modal-close" id="modal-close">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form id="rsvp-form">
-                    <div class="form-group">
-                        <label for="rsvp-name">Name</label>
-                        <input type="text" id="rsvp-name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="rsvp-email">Email</label>
-                        <input type="email" id="rsvp-email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="rsvp-dietary">Dietary Requirements (Optional)</label>
-                        <input type="text" id="rsvp-dietary" name="dietary" placeholder="Vegetarian, allergies, etc.">
-                    </div>
-                    <div class="form-group">
-                        <label for="rsvp-notes">Additional Notes (Optional)</label>
-                        <textarea id="rsvp-notes" name="notes" rows="3" placeholder="Any special requirements or questions..."></textarea>
-                    </div>
-                    <div class="modal-actions">
-                        <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Confirm RSVP</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
 
     <script src="script.js"></script>
 </body>
