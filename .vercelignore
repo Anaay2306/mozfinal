@@ -1,0 +1,12 @@
+# Exclude backend and dev artifacts
+server.js
+Procfile
+config.env
+database.sqlite
+node_modules/
+package.json
+package-lock.json
+README.md
+.git/
+# Keep only frontend for static deploy
+!frontend/
