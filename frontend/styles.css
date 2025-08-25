@@ -703,9 +703,13 @@ body {
 }
 
 .events-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    display: flex;
     gap: 30px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
 }
 
 .event-card {
@@ -715,6 +719,9 @@ body {
     box-shadow: var(--shadow-neon);
     overflow: hidden;
     transition: all 0.3s ease;
+    flex: 0 0 auto;
+    width: 350px;
+    scroll-snap-align: start;
 }
 
 .event-card:hover {
@@ -938,9 +945,75 @@ body {
 }
 
 .team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    display: flex;
     gap: 40px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+/* Sponsors Section */
+.sponsors {
+    padding: 100px 0;
+    background: var(--black);
+}
+
+.sponsors-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    gap: 30px;
+    align-items: stretch;
+}
+
+.sponsor-card {
+    background: var(--dark-gray);
+    border: var(--border-neon);
+    box-shadow: var(--shadow-neon);
+    border-radius: 16px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sponsor-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-neon-strong);
+}
+
+.sponsor-logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 15px;
+    border-radius: 12px;
+    background: var(--medium-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-neon);
+    box-shadow: var(--shadow-neon);
+}
+
+.sponsor-logo i {
+    font-size: 2rem;
+    color: var(--primary-cyan);
+}
+
+.sponsor-name {
+    color: var(--text-primary);
+}
+
+@media (max-width: 992px) {
+    .sponsors-row {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .sponsors-row {
+        grid-template-columns: 1fr;
+    }
 }
 
 .team-member {
@@ -951,6 +1024,9 @@ body {
     box-shadow: var(--shadow-neon);
     text-align: center;
     transition: all 0.3s ease;
+    flex: 0 0 auto;
+    width: 300px;
+    scroll-snap-align: start;
 }
 
 .team-member:hover {
